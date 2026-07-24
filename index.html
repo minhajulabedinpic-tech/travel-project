@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Travel Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">Travel Planner</span>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <!-- Input Section -->
+        <div class="col-md-5">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Plan Your Trip</h5>
+                    
+                    <!-- Date Selection -->
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" id="startDate" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label class="form-label">End Date</label>
+                            <input type="date" id="endDate" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Destination Selection -->
+                    <div class="mb-3">
+                        <label class="form-label">Select Destination</label>
+                        <select id="destSelect" class="form-select">
+                            <option value="" selected disabled>Choose a city...</option>
+                            <option value="Paris" data-price="1200">Paris ($1200)</option>
+                            <option value="Tokyo" data-price="1500">Tokyo ($1500)</option>
+                            <option value="New York" data-price="1100">New York ($1100)</option>
+                            <option value="Bali" data-price="800">Bali ($800)</option>
+                        </select>
+                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="addDestination()">Add Destination</button>
+                    </div>
+
+                    <!-- Activity Selection -->
+                    <div class="mb-3">
+                        <label class="form-label">Add Activities</label>
+                        <div class="list-group" id="activityList">
+                            <label class="list-group-item">
+                                <input class="form-check-input me-1 activity-check" type="checkbox" value="Museum Tour" data-cost="50"> Museum Tour ($50)
+                            </label>
+                            <label class="list-group-item">
+                                <input class="form-check-input me-1 activity-check" type="checkbox" value="City Hike" data-cost="30"> City Hike ($30)
+                            </label>
+                            <label class="list-group-item">
+                                <input class="form-check-input me-1 activity-check" type="checkbox" value="Skydiving" data-cost="200"> Skydiving ($200)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="col-md-7">
+            <div class="card shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title border-bottom pb-2">Your Itinerary</h5>
+                    
+                    <div id="itineraryContent">
+                        <p class="text-muted" id="emptyMsg">Start adding destinations to see your plan.</p>
+                        
+                        <h6>Destinations:</h6>
+                        <ul id="selectedDestinations" class="list-group mb-3"></ul>
+
+                        <h6>Activities:</h6>
+                        <ul id="selectedActivities" class="list-group mb-3"></ul>
+
+                        <div class="alert alert-info">
+                            <h4 class="d-flex justify-content-between align-items-center">
+                                Estimated Budget: <span id="totalBudget">$0</span>
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

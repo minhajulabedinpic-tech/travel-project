@@ -1,0 +1,27 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border-radius: 12px;
+    border: none;
+}
+
+.list-group-item {
+    transition: background 0.2s;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+#totalBudget {
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+.remove-btn {
+    cursor: pointer;
+    color: #dc3545;
+    font-weight: bold;
+}
